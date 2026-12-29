@@ -138,20 +138,20 @@
             <div>
               <label for="flight_source">Source</label>
               <p class="lma-hilfe"><strong>phpVMS</strong> shows the running PIREPs of this site. This is the right choice for every VA.</p>
-              <p class="lma-hilfe"><strong>AeroACARS Live</strong> and <strong>Both</strong> are for <strong>German Sky Group only</strong>: they read the live server of German Sky Group's own ACARS client and need a read key that only German Sky Group has. Other VAs cannot use them.</p>
+              <p class="lma-hilfe"><strong>AeroACARS Live</strong> and <strong>Both</strong> are for airlines that fly with AeroACARS (German Sky Group and its partner airlines): they read the AeroACARS live server and need a read key. A partner airline creates its own key in AeroACARS Live under <em>Admin → My airline</em>; it only shows that airline's flights.</p>
             </div>
             <div>
               <select id="flight_source" name="flight_source" class="form-control">
                 <option value="phpvms" {{ $lmQuelle === 'phpvms' ? 'selected' : '' }}>phpVMS (running PIREPs)</option>
-                <option value="aeroacars" {{ $lmQuelle === 'aeroacars' ? 'selected' : '' }}>AeroACARS Live — German Sky Group only</option>
-                <option value="beide" {{ $lmQuelle === 'beide' ? 'selected' : '' }}>Both: AeroACARS Live + phpVMS — German Sky Group only</option>
+                <option value="aeroacars" {{ $lmQuelle === 'aeroacars' ? 'selected' : '' }}>AeroACARS Live — airlines flying with AeroACARS</option>
+                <option value="beide" {{ $lmQuelle === 'beide' ? 'selected' : '' }}>Both: AeroACARS Live + phpVMS — airlines flying with AeroACARS</option>
               </select>
             </div>
           </div>
           <div class="lma-zeile" data-lma-live>
             <div>
               <label for="live_key">AeroACARS Live read key</label>
-              <p class="lma-hilfe">Issued by German Sky Group. Stays on this server and is never sent to the browser.</p>
+              <p class="lma-hilfe">Created in AeroACARS Live (partner airlines: <em>Admin → My airline</em>). Stays on this server and is never sent to the browser.</p>
               <p class="lma-hilfe"><strong>Both</strong> matches AeroACARS flights to their PIREP by callsign and pilot and adds flights only phpVMS knows.</p>
             </div>
             <div>
@@ -166,12 +166,21 @@
           <div class="lma-zeile" data-lma-live>
             <div>
               <label for="va_prefix">VA prefix</label>
-              <p class="lma-hilfe">Only show AeroACARS Live flights of this VA, e.g. <code>gsg</code>. Empty shows every VA the key allows.</p>
+              <p class="lma-hilfe">Only show AeroACARS Live flights of this VA, e.g. <code>gsg</code> (your AeroACARS airline code). Empty shows every VA the key allows.</p>
             </div>
             <div>
               <input type="text" id="va_prefix" name="va_prefix" class="form-control" autocomplete="off" maxlength="20"
                      value="{{ old('va_prefix', $lmS('acars.livemap_va_prefix', '')) }}" placeholder="e.g. gsg">
               @error('va_prefix')<p class="lma-fehler">{{ $message }}</p>@enderror
+            </div>
+          </div>
+          <div class="lma-zeile" data-lma-live>
+            <div>
+              <label for="offline_markieren">Mark lost flights as offline</label>
+              <p class="lma-hilfe">Only with source <em>both</em>. A running AeroACARS PIREP whose pilot no longer sends to AeroACARS Live stays on the map, but is shown as offline. Leave this off if your pilots do not stream to AeroACARS Live.</p>
+            </div>
+            <div>
+              <label class="lma-schalter"><input type="checkbox" id="offline_markieren" name="offline_markieren" value="1" {{ $lmAn('acars.livemap_offline_markieren', false) ? 'checked' : '' }}> Show as offline</label>
             </div>
           </div>
           <div class="lma-zeile" data-lma-live>
@@ -206,6 +215,12 @@
                 <option value="off" {{ $tafelLage === 'off' ? 'selected' : '' }}>Off — no flights list</option>
               </select>
             </div>
+          </div>
+          <div class="lma-zeile">
+            <div>
+              <label class="lma-schalter"><input type="checkbox" name="ausfuehrlich" value="1" {{ $lmAn('acars.livemap_ausfuehrlich', false) ? 'checked' : '' }}> Detailed view</label>
+            </div>
+            <div><p class="lma-hilfe">Large rows with big airline logos and a second line (airline, airport names, registration, vertical speed, Mach). Above the table a wide flight panel always shows every live value the source delivers, without a click. Only with the position “Bottom”. Off = compact table as before.</p></div>
           </div>
           <div class="lma-zeile">
             <div>

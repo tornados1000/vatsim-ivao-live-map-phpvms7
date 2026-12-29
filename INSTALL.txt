@@ -1,9 +1,26 @@
-LiveMap v5.3.0 - Install Package
+LiveMap v5.4.0 - Install Package
 ================================
 
 Contents:
   LiveMap/                     -> phpVMS module (copy to <phpvms-root>/modules/LiveMap/)
   live_map.blade.php           -> theme file (one line, copy into each theme in use)
+
+Changed in v5.4.0:
+- Weather layers (clouds, wind, temperature, pressure, combined) load again
+  on servers that limit requests; tiles are cached even without a phpVMS
+  cache; no layer switches itself off for good.
+- New windows for towers, ATIS, sectors and network pilots (VATSIM and
+  IVAO): large frequency, full ATIS text, dark mode.
+- New option Admin -> LiveMap -> "Detailed view" (off by default): large
+  rows below the map and a flight panel that always shows all live values.
+
+Changed in v5.3.1:
+
+  - New option (source "both" only, off by default): a running AeroACARS
+    PIREP whose pilot no longer sends to AeroACARS Live stays on the map,
+    but is shown as offline. Leave it off if your pilots do not stream to
+    AeroACARS Live. Admin -> LiveMap -> "Mark lost flights as offline".
+  - Board: "offline" instead of the last phase for every offline flight.
 
 Changed in v5.3.0:
 
@@ -403,7 +420,7 @@ Unpack the ZIP on your computer first. You get:
 
 4) Settings
    Admin -> Live Map. Open it once and click Save.
-   - Source: phpVMS. (AeroACARS Live is for German Sky Group only.)
+   - Source: phpVMS. (AeroACARS Live is for airlines flying with AeroACARS.)
    - OpenWeatherMap key: paste it, or leave it empty - the map then just
      shows no weather.
    - Keep "server-side weather proxy" ON (the key never reaches the

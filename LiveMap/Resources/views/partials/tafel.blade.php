@@ -21,10 +21,10 @@
                 <span class="lm3-punkt" id="lm3-status-punkt" aria-hidden="true"></span>
             @endif
             <button type="button" role="tab" id="lm3-tab-aktiv" aria-selected="true">
-                {{ $lmDe ? 'Aktiv' : 'Active' }} <span class="lm3-tabzahl" id="lm3-n-aktiv">0</span>
+                @if($lmAusfuehrlich)<span class="lm3-tab-lang">{{ $lmDe ? 'Aktive Flüge' : 'Active flights' }}</span><span class="lm3-tab-kurz">{{ $lmDe ? 'Aktiv' : 'Active' }}</span>@else{{ $lmDe ? 'Aktiv' : 'Active' }}@endif <span class="lm3-tabzahl" id="lm3-n-aktiv">0</span>
             </button>
             <button type="button" role="tab" id="lm3-tab-geplant" aria-selected="false">
-                {{ $lmDe ? 'Geplant' : 'Planned' }} <span class="lm3-tabzahl" id="lm3-n-geplant">0</span>
+                @if($lmAusfuehrlich)<span class="lm3-tab-lang">{{ $lmDe ? 'Geplante Flüge' : 'Planned flights' }}</span><span class="lm3-tab-kurz">{{ $lmDe ? 'Geplant' : 'Planned' }}</span>@else{{ $lmDe ? 'Geplant' : 'Planned' }}@endif <span class="lm3-tabzahl" id="lm3-n-geplant">0</span>
             </button>
             <label class="lm3-filter" id="lm3-filter">
                 <span class="lm-sr">{{ $lmDe ? 'Phase' : 'Phase' }}</span>
@@ -32,6 +32,10 @@
             </label>
         </div>
         <p class="lm3-meldung" id="lm3-meldung" role="status" hidden></p>
+        @if($lmTafelUnten && $lmAusfuehrlich)
+            {{-- Unter den Reitern: sie schalten Kachel und Tabelle gemeinsam um --}}
+            <section class="lm3-kachel" id="lm3-kachel" aria-label="{{ $lmDe ? 'Markierter Flug' : 'Highlighted flight' }}" hidden></section>
+        @endif
         <div class="lm3-thead lm3-g-akt" id="lm3-kopf-aktiv">
             <button type="button" class="lm3-th" data-sort="flug">{{ $lmDe ? 'Flug' : 'Flight' }}</button>
             <button type="button" class="lm3-th" data-sort="route">Route</button>
@@ -46,7 +50,14 @@
         <div class="lm3-thead lm3-g-plan" id="lm3-kopf-geplant" hidden>
             <button type="button" class="lm3-th" data-sort="flug">{{ $lmDe ? 'Flug' : 'Flight' }}</button>
             <button type="button" class="lm3-th" data-sort="route">Route</button>
+            @if($lmAusfuehrlich)
+                <span class="lm3-th lm3-sp-typ">{{ $lmDe ? 'Flugzeug' : 'Aircraft' }}</span>
+                <span class="lm3-th lm3-sp-weit">{{ $lmDe ? 'Strecke' : 'Distance' }}</span>
+            @endif
             <button type="button" class="lm3-th lm3-sp-zeit" data-sort="zeit">{{ $lmDe ? 'Abflug' : 'Departure' }}</button>
+            @if($lmAusfuehrlich)
+                <span class="lm3-th lm3-sp-an">{{ $lmDe ? 'Ankunft' : 'Arrival' }}</span>
+            @endif
             <button type="button" class="lm3-th lm3-sp-pilot" data-sort="pilot">Pilot</button>
         </div>
         <div class="lm3-zeilen" id="lm3-liste" role="list"></div>

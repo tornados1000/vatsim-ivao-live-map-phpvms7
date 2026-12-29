@@ -4,6 +4,96 @@ All notable changes to this project are documented in this file.
 
 ---
 
+## [5.4.1] — 2026-12-19
+
+### Changed / Geändert
+- **AeroACARS Live / Beide auch für Partner-Airlines**: Partner-Airlines, die mit AeroACARS
+  fliegen, erzeugen ihren eigenen Lese-Schlüssel in AeroACARS Live unter *Admin → Meine Airline*.
+  Er zeigt nur die Flüge dieser Airline. Die Hilfetexte im Admin sagen das jetzt statt
+  „German Sky Group only“. Am Code der Karte ändert sich nichts.
+  *AeroACARS Live / Both for partner airlines too: airlines flying with AeroACARS create their own
+  read key in AeroACARS Live under Admin → My airline; it only shows that airline's flights. The
+  admin help texts now say so instead of "German Sky Group only". No change to the map code.*
+- **Datensparsamkeit**: Im Quelltext der öffentlichen Karte steht nur noch die Kurzform der
+  Pilotennamen („Thomas K.“), nicht mehr der volle Name.
+  *Data minimisation: the public map's page source only contains the short form of pilot names.*
+
+### Upgrade
+Dateien ersetzen, dann *Admin → Maintenance → Clear all caches*.
+*Replace the files, then Admin → Maintenance → Clear all caches.*
+
+---
+
+## [5.4.0] — 2026-12-15
+
+### Fixed / Behoben
+- **Wetter: Wolken, Wind, Temperatur, Luftdruck und „Kombiniert“ fielen aus** („layer unavailable
+  (tile errors)“), obwohl OpenWeatherMap lieferte. Ursache: Die Karte forderte alle Kacheln auf
+  einmal an, eine Anfragebremse des Webservers wies einen Teil mit 429 ab, und nach drei Fehlern
+  schaltete sich die Ebene dauerhaft ab. Jetzt lädt die Karte höchstens 4 Kacheln gleichzeitig,
+  braucht nur noch rund ein Drittel der Abrufe, wartet bei einer Bremse und holt den Rest nach.
+  Keine Ebene schaltet sich mehr dauerhaft ab.
+  *Weather: clouds, wind, temperature, pressure and “combined” failed although OpenWeatherMap
+  delivered. The map requested all tiles at once, the web server's rate limit rejected some with
+  429, and three errors switched the layer off for good. The map now loads at most 4 tiles at a
+  time, needs about a third of the requests, waits when throttled and fetches the rest later.*
+- **Kacheln werden jetzt wirklich zwischengespeichert**, auch wenn der phpVMS-Cache auf `null` oder
+  `array` steht (eigener Ordner unter `storage/framework/cache`). Antwortet OpenWeatherMap nicht,
+  hilft eine bis zu 3 Stunden alte Kachel aus. *Tiles are cached even when the phpVMS cache driver
+  is `null` or `array`; a tile up to 3 hours old helps out while OpenWeatherMap does not answer.*
+- **Keine falsche Ebene mehr:** Schlug Luftdruck fehl, zeigte die Karte still Niederschlag oder
+  Wolken. Ein abgelehnter Schlüssel wurde als Netzwerkfehler gemeldet. *No more silent replacement
+  of a failed layer by another one; a rejected key is reported as such.*
+- „Kombiniert“ schaltet beim zweiten Klick wieder aus; Wetter liegt unter den Flugzeugen und
+  Lotsen. *“Combined” switches off on the second click; weather is drawn below aircraft and ATC.*
+- „vor -1s“ bei minimal abweichender Uhr. *“-1s ago” with slightly different clocks.*
+
+### Added / Neu
+- **Neue Lotsen-Fenster (VATSIM und IVAO), für alle:** Frequenz groß, ganzer ATIS-Text, dunkles
+  Design, DE/EN; das Fenster bleibt beim Aktualisieren offen und die Karte schiebt es nicht weg.
+  *New controller windows for everyone: large frequency, full ATIS text, dark mode, DE/EN; the
+  window stays open on refresh and the map no longer moves it away.*
+- **Ausführliche Ansicht (Schalter „Detailed view“, Standard aus):** nur mit der Tafel unter der
+  Karte. Große Zeilen mit großem Logo und zweiter Zeile (Airline, Flughafennamen, Kennzeichen,
+  Steigrate, Mach, Simulator), „Geplant“ zusätzlich mit Flugzeug, Strecke, Flugzeit und Ankunft.
+  Über der Liste zeigt eine Flugkachel ohne Klick immer alle Live-Werte: den gewählten Flug, sonst den
+  eigenen, sonst einen laufenden. Dieser Flug ist auch in der Tafel markiert. Das Flugzeug steht mit vollem Namen da („Concorde“ statt CONC). Die Reiter schalten Kachel und Liste gemeinsam um: Unter „Geplant“ zeigt die Kachel einen geplanten Flug. Der laufende Flug in der Kachel ist von Anfang an auch auf der Karte markiert. *Detailed view (option, off by default, table below the map
+  only): large rows with big logos and a second line, planned flights with aircraft, distance,
+  flight time and arrival, and a flight panel that always shows all live values: the selected
+  flight, else your own, else a running one. That flight is also highlighted in the table. The aircraft is shown by its full name ("Concorde" instead of CONC). The tabs switch panel and list together: under "Planned" the panel shows a planned flight. The running flight in the panel is marked on the map from the start.*
+
+### Upgrade
+Nur `modules/LiveMap` tauschen, dann Admin → Maintenance → „Clear all caches“. Ohne den neuen
+Schalter sieht die Tafel aus wie bisher. *Only replace `modules/LiveMap`, then Admin → Maintenance →
+“Clear all caches”. Without the new option the table looks as before.*
+
+## [5.3.1] — 2026-12-13
+
+### Added / Neu
+- **Abgerissene Flüge als „offline“ (Schalter, Standard aus):** Nur mit der Quelle „beide“.
+  Hat ein laufender AeroACARS-PIREP keinen Flug mehr auf AeroACARS Live (der Client sendet keine
+  Live-Daten mehr, etwa nach Absturz oder Verbindungsabbruch), bleibt er auf der Karte, wird aber als offline gezeigt (grau, unten in der
+  Tafel). So kann der Pilot an der Stelle wieder einsteigen, und die Karte zeigt ihn nicht als
+  live. In der Tafel steht „offline“ statt der letzten Phase. Nicht markiert werden: andere ACARS, Flüge in den ersten 3 Minuten, Piloten, die auf live
+  unter anderem Rufzeichen fliegen, Crew-Berichte (Shared Cockpit) mit live fliegendem
+  Gastgeber, und alles, wenn live nicht antwortet. Ohne Schalter werden keine Flüge zusätzlich als offline markiert.
+  *Lost flights as “offline” (option, off by default, source “both” only): a running AeroACARS
+  PIREP whose pilot has no flight on AeroACARS Live stays on the map but is shown as offline.
+  Other ACARS, flights in their first 3 minutes, pilots flying live under another callsign,
+  Shared Cockpit crew reports with a live host, and everything while live does not answer are
+  never marked. With the option off no flights are additionally marked offline.*
+
+### Changed / Geändert
+- **Tafel: „offline“ statt der letzten Phase** bei jedem Offline-Flug, auch bei denen, die
+  AeroACARS Live selbst als offline meldet. *Board: “offline” instead of the last phase for every
+  offline flight.*
+
+### Upgrade
+Nur `modules/LiveMap` tauschen, dann Admin → LiveMap → „Mark lost flights as offline“ nach
+Wunsch einschalten. *Only replace `modules/LiveMap`, then switch the option on if wanted.*
+
+---
+
 ## [5.3.0] — 2026-11-13
 
 ### Added / Neu

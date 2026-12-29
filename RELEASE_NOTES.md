@@ -1,37 +1,51 @@
-## v5.3.0 - Shared Cockpit on the map
+## v5.4.1 - AeroACARS Live for partner airlines
 
-Release date: 2026-11-13
+Release date: 2026-12-19
 
 ---
 
 ## English
 
-### Added
+### Changed
 
-* **Shared Cockpit on the map.** When two pilots fly one flight together with the SharedCockpit module, the map shows one aircraft instead of two. The host's flight shows "Shared Cockpit · with <name> · Host PF" (or PM) behind the pilot name in the flight board and as "Crew" in the flight detail. In the board the text is cut at the column edge, the full text appears when you point at it. This works with the data sources phpVMS, live and both.
-* **Without the SharedCockpit module nothing changes.** If the module is not installed or no crew is flying, the map looks exactly like 5.2.3.
+* **AeroACARS Live and Both now also work for partner airlines.** Airlines that fly with AeroACARS create their own read key in AeroACARS Live under *Admin → My airline*. That key only shows the flights of that airline. The admin help texts say so instead of "German Sky Group only". The map code is unchanged.
+* **Less personal data in the page source.** The public map's page source only contains the short form of pilot names ("Thomas K."), no longer the full name.
 
-### Update from 5.2.x or 5.1.x (FTP, no SSH)
+### Using AeroACARS Live as a partner airline
+
+1. In AeroACARS Live under *Admin → My airline*, click *Create key* (the key is shown only once).
+2. In phpVMS: Admin → Live Map. Choose *AeroACARS Live* (or *Both*) as source, paste the key, set your AeroACARS airline code as *VA prefix*, save.
+
+### Update from 5.x (FTP, no SSH)
 
 1. Upload the new `LiveMap/` as `<phpvms>/modules/LiveMap_new/`, rename the old `modules/LiveMap` to `LiveMap_old`, then `LiveMap_new` to `LiveMap`.
 2. The theme file `live_map.blade.php` stays as it is.
 3. Admin → Maintenance → *Clear all caches*.
+4. Delete `modules/LiveMap_old` once the site works.
 
-Install ZIP attached: `LiveMap-full-package-v5.3.0.zip`.
+Install ZIP attached: `LiveMap-full-package-v5.4.1.zip`.
+
+**Full changelog:** https://github.com/MANFahrer-GF/vatsim-ivao-live-map-phpvms7/compare/v5.4.0...v5.4.1
 
 ---
 
 ## Deutsch
 
-### Neu
+### Geändert
 
-* **Shared Cockpit auf der Karte.** Fliegen zwei Piloten mit dem Modul SharedCockpit einen Flug gemeinsam, zeigt die Karte ein Flugzeug statt zwei. Am Flug des Gastgebers steht in der Flugtafel hinter dem Pilotennamen und im Flugdetail unter „Crew“: „Shared Cockpit · mit <Name> · Gastgeber PF“ (oder PM). In der Tafel wird der Text am Spaltenrand abgeschnitten, der volle Text erscheint, wenn man mit der Maus darauf zeigt. Das gilt für die Datenquellen phpVMS, live und beide.
-* **Ohne das Modul SharedCockpit ändert sich nichts.** Ist das Modul nicht installiert oder fliegt gerade keine Crew, sieht die Karte genau aus wie in 5.2.3.
+* **AeroACARS Live und Beide funktionieren jetzt auch für Partner-Airlines.** Airlines, die mit AeroACARS fliegen, erzeugen ihren eigenen Lese-Schlüssel in AeroACARS Live unter *Admin → Meine Airline*. Dieser Schlüssel zeigt nur die Flüge dieser Airline. Die Hilfetexte im Admin sagen das jetzt statt „German Sky Group only“. Am Code der Karte ändert sich nichts.
+* **Weniger persönliche Daten im Quelltext.** Im Quelltext der öffentlichen Karte steht nur noch die Kurzform der Pilotennamen („Thomas K.“), nicht mehr der volle Name.
 
-### Aktualisieren von 5.2.x oder 5.1.x (FTP, ohne SSH)
+### AeroACARS Live als Partner-Airline nutzen
+
+1. In AeroACARS Live unter *Admin → Meine Airline* auf *Schlüssel erzeugen* klicken (der Schlüssel wird nur einmal angezeigt).
+2. In phpVMS: Admin → Live Map. Als Quelle *AeroACARS Live* (oder *Both*) wählen, den Schlüssel einfügen, als *VA prefix* die eigene AeroACARS-Kennung eintragen, speichern.
+
+### Update von 5.x (FTP, ohne SSH)
 
 1. Das neue `LiveMap/` als `<phpvms>/modules/LiveMap_new/` hochladen, das alte `modules/LiveMap` in `LiveMap_old` umbenennen, dann `LiveMap_new` in `LiveMap`.
 2. Die Theme-Datei `live_map.blade.php` bleibt, wie sie ist.
 3. Admin → Maintenance → *Clear all caches*.
+4. `modules/LiveMap_old` löschen, sobald die Seite läuft.
 
-Installations-ZIP im Anhang: `LiveMap-full-package-v5.3.0.zip`.
+Installations-ZIP im Anhang: `LiveMap-full-package-v5.4.1.zip`.
